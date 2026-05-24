@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NS COMMUNITY - مجتمع التداول والخدمات المالية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Tailwind Configuration for Premium Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090d16',
+                        darkCard: '#111827',
+                        primaryGold: '#f59e0b',
+                        accentGreen: '#10b981',
+                        accentRed: '#ef4444',
+                        brandBlue: '#3b82f6'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090d16;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Custom Glowing effects */
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+        }
+        .glow-green {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 antialiased">
+
+    <!-- Top Live Ticker -->
+    <div class="bg-[#05070a] border-b border-gray-800 text-xs py-2 overflow-hidden relative z-50">
+        <div id="ticker-container" class="flex whitespace-nowrap gap-12 animate-marquee py-1">
+            <!-- Market rates will be dynamically injected here via JS -->
+        </div>
+    </div>
+
+    <!-- Main Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-darkBg/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-tr from-primaryGold to-amber-500 shadow-lg shadow-amber-500/20">
+                        <span class="text-darkBg font-black text-xl tracking-tighter">NS</span>
+                        <div class="absolute -inset-0.5 bg-gradient-to-tr from-primaryGold to-amber-400 rounded-xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-wider text-white block">NS <span class="text-primaryGold">COMMUNITY</span></span>
+                        <span class="text-[9px] text-gray-400 tracking-widest block -mt-1 uppercase">Smart Trading Hub</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">الرئيسية</a>
+                    <a href="#features" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">خدماتنا</a>
+                    <a href="#chart" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">الشارت الحي</a>
+                    <a href="#calculator" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">حاسبة الاستثمار</a>
+                    <a href="#academy" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">الأكاديمية</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-primaryGold font-medium transition duration-200">باقات الاشتراك</a>
+                </nav>
+
+                <!-- Action Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#pricing" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold text-darkBg bg-primaryGold hover:bg-amber-400 transition-all duration-300 transform hover:-translate-y-0.5 glow-gold">
+                        انضم للمجتمع الآن
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition duration-200">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">الرئيسية</a>
+            <a href="#features" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">خدماتنا</a>
+            <a href="#chart" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">الشارت الحي</a>
+            <a href="#calculator" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">حاسبة الاستثمار</a>
+            <a href="#academy" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">الأكاديمية</a>
+            <a href="#pricing" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-300 hover:bg-gray-800 hover:text-white">باقات الاشتراك</a>
+            <a href="#pricing" class="block w-full text-center px-4 py-3 rounded-lg text-sm font-bold text-darkBg bg-primaryGold">انضم للمجتمع الآن</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center py-20 overflow-hidden bg-gradient-to-b from-darkBg via-[#0c1424] to-darkBg">
+        <!-- Interactive Background Particles Canvas -->
+        <canvas id="hero-particles" class="absolute inset-0 pointer-events-none opacity-30"></canvas>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Side (Content) -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-8">
+                    <!-- Premium Batch -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primaryGold/10 border border-primaryGold/30 text-primaryGold text-xs font-semibold">
+                        <i class="fa-solid fa-fire-flame-curved animate-pulse"></i>
+                        <span>مجتمع التداول الرقمي الأول في الوطن العربي</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        احترف أسواق المال مع <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primaryGold via-yellow-400 to-amber-500">NS COMMUNITY</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نحن لسنا مجرد شركة توصيات؛ بل نحن منظومة مالية متكاملة تقدم لك تحليلات ذكية، نسخ صفقات آلي، أكاديمية تعليمية من الصفر للاحتراف، ومجتمع تفاعلي يضم نخبة من كبار المحللين لمساعدتك على تنمية محفظتك بأمان.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-darkBg bg-primaryGold hover:bg-amber-400 text-center transition duration-300 shadow-lg shadow-amber-500/10 hover:-translate-y-0.5">
+                            ابدأ رحلتك الاستثمارية
+                        </a>
+                        <a href="#chart" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-white bg-gray-800/80 hover:bg-gray-700/80 border border-gray-700 text-center transition duration-300 hover:-translate-y-0.5">
+                            <i class="fa-solid fa-chart-line ml-2"></i> استكشف الشارت الحي
+                        </a>
+                    </div>
+
+                    <!-- Statistics Bar -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gray-800/60 max-w-lg mx-auto lg:mx-0">
+                        <div class="text-center lg:text-right">
+                            <span class="block text-2xl sm:text-3xl font-black text-primaryGold font-sans">+15K</span>
+                            <span class="text-xs text-gray-400">عضو نشط</span>
+                        </div>
+                        <div class="text-center lg:text-right border-r border-gray-800 pr-4">
+                            <span class="block text-2xl sm:text-3xl font-black text-accentGreen font-sans">%89.4</span>
+                            <span class="text-xs text-gray-400">نسبة نجاح الصفقات</span>
+                        </div>
+                        <div class="text-center lg:text-right border-r border-gray-800 pr-4">
+                            <span class="block text-2xl sm:text-3xl font-black text-brandBlue font-sans">24/7</span>
+                            <span class="text-xs text-gray-400">دعم فني وتوجيه</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Side (Interactive Display Dashboard) -->
+                <div class="lg:col-span-5 relative mt-10 lg:mt-0">
+                    <div class="relative bg-darkCard/80 backdrop-blur-xl border border-gray-800 rounded-3xl p-6 shadow-2xl overflow-hidden">
+                        <!-- Neon ambient lights behind dashboard -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-primaryGold/10 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-brandBlue/10 rounded-full blur-3xl"></div>
+
+                        <!-- Top Simulated Trade Status -->
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-accentGreen">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">الصفقة النشطة الحالية</span>
+                                    <span class="text-sm font-bold text-white">XAUUSD (الذهب) - شراء</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-accentGreen/10 text-accentGreen text-xs font-bold animate-pulse">ربح +120 نقطة</span>
+                        </div>
+
+                        <!-- Simulated Stats Diagram -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">التقدم نحو الهدف الشهري</span>
+                                    <span class="text-accentGreen font-bold">%85</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 pt-2">
+                                <div class="bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
+                                    <span class="text-xs text-gray-400 block mb-1">صافي أرباح الأعضاء</span>
+                                    <span class="text-lg font-black text-accentGreen font-sans">$2,410.50</span>
+                                </div>
+                                <div class="bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
+                                    <span class="text-xs text-gray-400 block mb-1">أدنى مخاطرة مستخدمة</span>
+                                    <span class="text-lg font-black text-brandBlue font-sans">%0.5 - %1</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Feed Log -->
+                            <div class="bg-darkBg/90 p-3.5 rounded-xl border border-gray-800">
+                                <span class="text-xs text-primaryGold font-bold block mb-2"><i class="fa-solid fa-bullhorn ml-1.5"></i>آخر التحديثات للمجتمع:</span>
+                                <div class="space-y-2 text-xs" id="community-feed">
+                                    <div class="flex justify-between items-center py-1 border-b border-gray-800/50">
+                                        <span class="text-gray-300">تم تحقيق الهدف الثالث لصفقة النفط</span>
+                                        <span class="text-accentGreen font-mono font-bold">+85 pips</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-1">
+                                        <span class="text-gray-300">تحليل فني جديد لزوج الـ EURUSD جاهز الآن</span>
+                                        <span class="text-gray-500">منذ دقيقتين</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features & Services Section -->
+    <section id="features" class="py-24 bg-darkBg border-t border-gray-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-primaryGold text-sm font-bold uppercase tracking-widest block">لماذا نحن خيارك الأفضل؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">منظومة خدمات مالية احترافية ومتكاملة</h2>
+                <p class="text-gray-400">نوفر لك الأدوات والخبرات التي تضعك في ركب الرابحين في الأسواق العالمية بدقة واحترافية متناهية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-primaryGold/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-primaryGold/10 flex items-center justify-center text-primaryGold mb-6 group-hover:bg-primaryGold group-hover:text-darkBg transition-all duration-300">
+                        <i class="fa-solid fa-square-poll-vertical text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">توصيات عالية الدقة وبحث مكثف</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        نقدم توصيات يومية دقيقة ومدروسة لأسواق الفوركس، الذهب، المؤشرات والعملات الرقمية، مدعمة بتحليلات فنية متميزة ونسب نجاح قياسية تضمن لك الدخول الآمن.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-brandBlue/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-brandBlue/10 flex items-center justify-center text-brandBlue mb-6 group-hover:bg-brandBlue group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-copy text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">تقنية نسخ الصفقات الآلي</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        لا تملك الوقت للتداول بنفسك؟ فعل ميزة نسخ الصفقات الآلي لتمرير صفقات خبرائنا مباشرة ومجاناً إلى حسابك الشخصي والتمتع بحرية تامة وأرباح مستمرة.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-accentGreen/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-accentGreen/10 flex items-center justify-center text-accentGreen mb-6 group-hover:bg-accentGreen group-hover:text-darkBg transition-all duration-300">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">أكاديمية NS التعليمية الشاملة</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        نأخذ بيدك من البداية وحتى الاحتراف التام. دروس مرئية، لقاءات زووم تفاعلية مباشرة، وفهم عميق للتحليل السلوكي والحجمي والمكرو-اقتصادي.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-amber-500/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 mb-6 group-hover:bg-amber-500 group-hover:text-darkBg transition-all duration-300">
+                        <i class="fa-solid fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">مجتمع نقاش تفاعلي 24/7</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        قنوات تليجرام خاصة وتفاعلية لمشاركة الأفكار والتحليلات والرد على أسئلتك مباشرة من قبل مدراء المحافظ والمحللين المعتمدين في المجتمع.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-purple-500/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500 mb-6 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">إدارة مخاطر صارمة ورأس مال محمي</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        رأس مالك هو أولويتنا القصوى. نقوم بوضع استراتيجية إدارة مخاطر دقيقة لا تتجاوز 1% إلى 2% من حجم الحساب الكلي لكل صفقة ندخلها لتأمين الاستدامة.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-rose-500/50 rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 group">
+                    <div class="w-14 h-14 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-500 mb-6 group-hover:bg-rose-500 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-headset text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">دعم مالي وتوجيه شخصي</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        ستحظى بمدير حساب خاص يجيبك على استفساراتك ويرشدك إلى كيفية إعداد حسابك وربطه بأنظمة النسخ وحل أي معوقات فنية تواجهك فوراً.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Trading Chart Section -->
+    <section id="chart" class="py-24 bg-[#0a0f1b] border-y border-gray-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-primaryGold text-sm font-bold uppercase tracking-widest block">أداة تفاعلية حية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">منصة مراقبة الأسواق الافتراضية الخاصة بك</h2>
+                <p class="text-gray-400">تابع حركة السعر والاتجاهات مباشرة من خلال الرسم البياني التفاعلي لـ NS. يمكنك تغيير الأصل وإضافة المؤشرات لمحاكاة أداة التداول الاحترافية.</p>
+            </div>
+
+            <!-- Dashboard Chart Widget Container -->
+            <div class="bg-darkCard border border-gray-800 rounded-3xl p-4 sm:p-6 shadow-2xl overflow-hidden">
+                <!-- Chart Header Tools -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-800">
+                    <!-- Assets Selection Tabs -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="changeChartAsset('BTCUSD', 'بيتكوين / دولار')" class="asset-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition duration-200 bg-primaryGold text-darkBg" id="tab-BTCUSD">
+                            BTC/USD (البيتكوين)
+                        </button>
+                        <button onclick="changeChartAsset('XAUUSD', 'الذهب / دولار')" class="asset-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition duration-200 bg-gray-850 hover:bg-gray-800 text-gray-300" id="tab-XAUUSD">
+                            XAU/USD (الذهب)
+                        </button>
+                        <button onclick="changeChartAsset('EURUSD', 'يورو / دولار')" class="asset-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition duration-200 bg-gray-850 hover:bg-gray-800 text-gray-300" id="tab-EURUSD">
+                            EUR/USD (اليورو دولار)
+                        </button>
+                    </div>
+
+                    <!-- Indicators and controls -->
+                    <div class="flex items-center gap-3">
+                        <label class="flex items-center gap-2 text-xs text-gray-400 cursor-pointer">
+                            <input type="checkbox" id="show-ma-check" onchange="toggleMA()" checked class="rounded bg-gray-850 border-gray-700 text-primaryGold focus:ring-primaryGold">
+                            <span>عرض المتوسط المتحرك (MA)</span>
+                        </label>
+                        <div class="h-6 w-px bg-gray-800"></div>
+                        <div class="flex items-center gap-1.5 text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-accentGreen animate-ping"></span>
+                            <span class="text-gray-400 font-medium">سعر مباشر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real Graphic Canvas -->
+                <div class="relative w-full h-[350px] sm:h-[450px] rounded-xl bg-[#070b14] overflow-hidden border border-gray-900">
+                    <canvas id="trading-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                    
+                    <!-- Floating Data Info On Chart -->
+                    <div class="absolute top-4 right-4 bg-darkBg/85 border border-gray-800 rounded-lg p-3 text-xs z-10 space-y-1">
+                        <div class="flex justify-between gap-6">
+                            <span class="text-gray-400 font-semibold" id="chart-info-title">بيتكوين / دولار</span>
+                            <span class="text-accentGreen font-bold" id="chart-info-price">$67,230.40</span>
+                        </div>
+                        <div class="flex justify-between gap-6">
+                            <span class="text-gray-500">الأعلى (H)</span>
+                            <span class="text-gray-300" id="chart-info-high">$67,450.00</span>
+                        </div>
+                        <div class="flex justify-between gap-6">
+                            <span class="text-gray-500">الأدنى (L)</span>
+                            <span class="text-gray-300" id="chart-info-low">$66,910.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trade Signal Alerts Panel (Mocked based on current selected asset) -->
+                <div class="mt-6 p-4 rounded-2xl bg-primaryGold/5 border border-primaryGold/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 bg-primaryGold/10 rounded-xl text-primaryGold">
+                            <i class="fa-solid fa-bell-ring text-xl animate-bounce"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-primaryGold font-bold block">إشارة النظام المقترحة حالياً لمجتمع NS:</span>
+                            <p class="text-sm text-gray-200 mt-0.5" id="signal-suggestion-text">جاري تحليل الاتجاه لزوج الـ BTCUSD...</p>
+                        </div>
+                    </div>
+                    <a href="#pricing" class="px-5 py-2.5 rounded-xl bg-primaryGold hover:bg-amber-400 text-darkBg text-xs font-bold transition-all duration-300 glow-gold">
+                        اشترك لاستقبال التنبيهات المباشرة فوراً
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Profit Calculator Section -->
+    <section id="calculator" class="py-24 bg-darkBg relative overflow-hidden">
+        <!-- Floating shapes -->
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Info Section -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-accentGreen text-sm font-bold uppercase tracking-widest block">أداة التخطيط المالي</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">خطط لأرباحك ومستقبلك المالي بذكاء</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        استخدم حاسبتنا التفاعلية الذكية لتقدير العوائد الاستثمارية المتوقعة لمحفظتك عند التداول بنظام النسخ الاحترافي أو الاعتماد على إشارات مجتمعنا. حرك المؤشرات لمعرفة كيف ينمو رأس مالك على المدى المتوسط والطويل.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center text-accentGreen text-xs mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <p class="text-sm text-gray-300"><strong class="text-white">نمو تراكمي مدروس:</strong> تتيح لك الحاسبة تقدير الفائدة المركبة للأرباح المعاد استثمارها.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-500/10 flex items-center justify-center text-accentGreen text-xs mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <p class="text-sm text-gray-300"><strong class="text-white">تحكم مرن بالمخاطر:</strong> يمكنك زيادة أو خفض مستوى المخاطرة لمطابقة استراتيجيتك الفردية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Calculator Box -->
+                <div class="lg:col-span-7">
+                    <div class="bg-darkCard border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-primaryGold"></i>
+                            حاسبة الأرباح التقديرية
+                        </h3>
+
+                        <div class="space-y-6">
+                            <!-- Field 1: Capital -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-gray-300 font-semibold">رأس المال المبدئي (USD)</span>
+                                    <span class="text-primaryGold font-bold text-base" id="calc-val-capital">$5,000</span>
+                                </div>
+                                <input type="range" id="input-capital" min="500" max="100000" step="500" value="5000" oninput="calculateInvestment()" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-primaryGold">
+                                <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                                    <span>$100</span>
+                                    <span>$100,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Field 2: Risk Profile -->
+                            <div>
+                                <span class="text-gray-300 font-semibold text-sm block mb-3">نهج واستراتيجية التداول (مستوى المخاطرة)</span>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button onclick="setRiskProfile('low')" id="risk-low" class="risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-emerald-500/10 border-emerald-500/50 text-accentGreen">
+                                        محافظ جداً (أمان)
+                                    </button>
+                                    <button onclick="setRiskProfile('medium')" id="risk-medium" class="risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-gray-850 border-gray-800 text-gray-300">
+                                        متوازن (موصى به)
+                                    </button>
+                                    <button onclick="setRiskProfile('high')" id="risk-high" class="risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-gray-850 border-gray-800 text-gray-300">
+                                        عدواني (مخاطرة)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Field 3: Duration -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-gray-300 font-semibold">مدة الاستثمار (أشهر)</span>
+                                    <span class="text-brandBlue font-bold text-base" id="calc-val-months">12 شهر</span>
+                                </div>
+                                <input type="range" id="input-months" min="1" max="24" step="1" value="12" oninput="calculateInvestment()" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brandBlue">
+                                <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                                    <span>شهر واحد</span>
+                                    <span>سنتين (24 شهر)</span>
+                                </div>
+                            </div>
+
+                            <!-- Results Box -->
+                            <div class="mt-8 pt-6 border-t border-gray-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-darkBg/80 p-4 rounded-2xl border border-gray-800/80">
+                                    <span class="text-xs text-gray-400 block mb-1">صافي الأرباح المتوقعة</span>
+                                    <span class="text-2xl font-black text-accentGreen font-sans" id="calc-res-profit">$4,800.00</span>
+                                    <span class="text-[10px] text-gray-500 block mt-0.5" id="calc-res-rate">بناءً على عائد شهري متوسط ~ %8</span>
+                                </div>
+                                <div class="bg-darkBg/80 p-4 rounded-2xl border border-gray-800/80">
+                                    <span class="text-xs text-gray-400 block mb-1">إجمالي الحساب التراكمي</span>
+                                    <span class="text-2xl font-black text-white font-sans" id="calc-res-total">$9,800.00</span>
+                                    <span class="text-[10px] text-accentGreen block mt-0.5" id="calc-res-percentage">+96% نمو إجمالي</span>
+                                </div>
+                            </div>
+
+                            <p class="text-[10px] text-gray-500 text-center mt-4">
+                                * ملاحظة: هذه النتائج استرشادية بناءً على الأداء التاريخي لصفقات مجتمعنا ولا تشكل ضماناً للأرباح المستقبلية المطلقة. أسواق المال تنطوي دائماً على مخاطر.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Educational Quiz Section -->
+    <section id="academy" class="py-24 bg-[#0a0f1b] border-t border-gray-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Side: Educational Content & Mini Academy -->
+                <div class="lg:col-span-6 space-y-8">
+                    <span class="text-primaryGold text-sm font-bold uppercase tracking-widest block">أكاديمية التدريب والتوجيه</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">ابدأ رحلتك المعرفية مجاناً</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        نحن نؤمن بأن المتداول المتعلم هو المتداول الرابح. لهذا تقدم أكاديمية NS دروساً مميزة من الصفر تغطي أسس التداول، التحليل الفني، إدارة الأموال، والعوامل النفسية المؤثرة في اتخاذ القرار.
+                    </p>
+
+                    <!-- Fast Lessons List -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-darkCard border border-gray-800 flex gap-3.5 items-start">
+                            <span class="text-2xl text-primaryGold font-sans font-black">01</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white mb-1">أساسيات هيكل السوق</h4>
+                                <p class="text-xs text-gray-400">فهم الاتجاه العام ودعوم ومقاومات الأسعار.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-darkCard border border-gray-800 flex gap-3.5 items-start">
+                            <span class="text-2xl text-primaryGold font-sans font-black">02</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white mb-1">الشموع اليابانية ونماذجها</h4>
+                                <p class="text-xs text-gray-400">قراءة سلوك المشترين والبائعين على الشارت.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-darkCard border border-gray-800 flex gap-3.5 items-start">
+                            <span class="text-2xl text-primaryGold font-sans font-black">03</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white mb-1">إدارة المخاطر واللوت</h4>
+                                <p class="text-xs text-gray-400">كيف تحمي حسابك وتحدد حجم الصفقات الأنسب.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-darkCard border border-gray-800 flex gap-3.5 items-start">
+                            <span class="text-2xl text-primaryGold font-sans font-black">04</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-white mb-1">التحليل الأساسي والأخبار</h4>
+                                <p class="text-xs text-gray-400">تأثير الفيدرالي وبيانات التضخم على التداول.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Quiz -->
+                <div class="lg:col-span-6">
+                    <div class="bg-darkCard border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative" id="quiz-container">
+                        <!-- Heading of Quiz -->
+                        <div id="quiz-intro">
+                            <span class="px-2.5 py-1 rounded bg-amber-500/10 text-primaryGold text-xs font-bold block w-max mb-3">اختبار تفاعلي سريع</span>
+                            <h3 class="text-xl font-bold text-white mb-3">اكتشف أسلوب التداول الأنسب لشخصيتك!</h3>
+                            <p class="text-gray-400 text-sm mb-6">
+                                أجب على 3 أسئلة سريعة لتحديد أسلوبك الاستثماري وتلقي نصيحة واستراتيجية مخصصة من كبار محللي مجتمع NS.
+                            </p>
+                            <button onclick="startQuiz()" class="w-full py-3 px-6 rounded-xl text-sm font-bold text-darkBg bg-primaryGold hover:bg-amber-400 transition-all duration-300">
+                                ابدأ الاختبار الآن (دقيقة واحدة)
+                            </button>
+                        </div>
+
+                        <!-- Quiz Body (hidden by default) -->
+                        <div id="quiz-questions" class="hidden space-y-6">
+                            <!-- Progress Bar -->
+                            <div>
+                                <div class="flex justify-between text-[11px] text-gray-500 mb-1">
+                                    <span id="quiz-progress-text">السؤال 1 من 3</span>
+                                    <span id="quiz-progress-percent">%33</span>
+                                </div>
+                                <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                                    <div id="quiz-progress-bar" class="bg-primaryGold h-full transition-all duration-300" style="width: 33%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Question Title -->
+                            <h4 id="question-text" class="text-base font-bold text-white min-h-[50px]">السؤال هنا؟</h4>
+
+                            <!-- Options Grid -->
+                            <div class="space-y-3" id="options-container">
+                                <!-- Option buttons dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result (hidden by default) -->
+                        <div id="quiz-result" class="hidden text-center space-y-6">
+                            <div class="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center text-accentGreen mx-auto text-3xl">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400 block">أسلوب التداول المقترح لك:</span>
+                                <h3 id="result-style-title" class="text-2xl font-black text-primaryGold mt-1">المتداول المستثمر المتوازن</h3>
+                            </div>
+                            <p id="result-style-desc" class="text-gray-300 text-sm max-w-md mx-auto leading-relaxed">
+                                شرح الأسلوب والنصائح الخاصة به بناءً على خيارات المستخدم.
+                            </p>
+                            
+                            <!-- Call to Action inside Result -->
+                            <div class="p-4 bg-gray-850/50 rounded-2xl border border-gray-800 text-right space-y-3">
+                                <span class="text-xs text-primaryGold font-bold block"><i class="fa-solid fa-gift ml-1"></i>هدية الاختبار من مجتمع NS:</span>
+                                <p class="text-xs text-gray-300">لقد تم تأهيلك للحصول على استشارة هاتفية مجانية وخصم %15 على اشتراك الباقة المميزة.</p>
+                                <a href="#pricing" class="block w-full text-center py-2.5 rounded-xl text-xs font-bold text-darkBg bg-primaryGold hover:bg-amber-400 transition duration-300">
+                                    احصل على العرض والتحق بالمجتمع
+                                </a>
+                            </div>
+
+                            <button onclick="resetQuiz()" class="text-xs text-gray-500 hover:text-white underline">إعادة الاختبار</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing and VIP plans Section -->
+    <section id="pricing" class="py-24 bg-darkBg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-primaryGold text-sm font-bold uppercase tracking-widest block">خيارات الانضمام</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">اختر خطتك وابدأ بتحقيق عوائد حقيقية</h2>
+                <p class="text-gray-400">نوفر حلولاً تلبي احتياجات جميع المتداولين، سواء كنت مبتدئاً تبحث عن التوجيه أو خبيراً تريد صفقات حصرية وقنوات خاصة.</p>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Plan 1: Free Academy (المبتدئ) -->
+                <div class="bg-darkCard border border-gray-800 hover:border-gray-700 rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 relative">
+                    <div>
+                        <span class="text-gray-400 text-xs font-bold block mb-1">التعليم والبداية</span>
+                        <h3 class="text-2xl font-black text-white mb-2">باقة الأكاديمية</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-6">مثالية للمبتدئين الراغبين في بناء أساس متين قبل التداول الفعلي بأموال حقيقية.</p>
+                        
+                        <!-- Price -->
+                        <div class="mb-6">
+                            <span class="text-4xl font-black text-white font-sans">مجانية</span>
+                            <span class="text-xs text-gray-500 block mt-1">عبر التسجيل مع شركائنا المعتمدين</span>
+                        </div>
+
+                        <!-- Features list -->
+                        <ul class="space-y-3 border-t border-gray-800/80 pt-6">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>دخول الدروس التأسيسية للأكاديمية</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>كتب وملخصات تداول بصيغة PDF</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>التحليل الأسبوعي العام للأسواق</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-500 line-through">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>توصيات تداول يومية حية VIP</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-500 line-through">
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>نسخ صفقات آلي مباشر ومجاني</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="openJoinModal('الباقة الأكاديمية المجانية')" class="w-full py-3.5 px-6 rounded-xl font-bold bg-gray-800 hover:bg-gray-700 text-white text-sm transition-all duration-300 text-center">
+                            سجل الآن مجاناً
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan 2: VIP Group (الباقة الاحترافية) - MOST POPULAR -->
+                <div class="bg-darkCard border-2 border-primaryGold rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 relative glow-gold">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primaryGold text-darkBg text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider">
+                        الأكثر اختياراً
+                    </div>
+
+                    <div>
+                        <span class="text-primaryGold text-xs font-bold block mb-1">الصفقات المباشرة والنسخ</span>
+                        <h3 class="text-2xl font-black text-white mb-2">باقة VIP للمجتمع</h3>
+                        <p class="text-gray-300 text-xs leading-relaxed mb-6">الخيار الأمثل لمضاعفة محفظتك بانتظام والاستمتاع بالتوصيات الحصرية والنسخ الفوري.</p>
+                        
+                        <!-- Price -->
+                        <div class="mb-6">
+                            <span class="text-xs text-gray-400 line-through block -mb-1 font-sans">$99 / شهرياً</span>
+                            <span class="text-4xl font-black text-white font-sans">$49</span>
+                            <span class="text-xs text-primaryGold font-semibold">/ شهرياً (خصم %50 لفترة محدودة)</span>
+                        </div>
+
+                        <!-- Features list -->
+                        <ul class="space-y-3 border-t border-gray-800/80 pt-6">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>توصيات يومية فائقة الدقة (3-5 صفقات)</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>تفعيل ميزة نسخ الصفقات الآلي المجاني</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>قناة التليجرام التفاعلية المغلقة</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>إشعارات فورية عبر الجوال لإدارة الصفقة</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>توجيه ودعم فني متكامل لتفادي الانزلاق</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="openJoinModal('باقة VIP للمجتمع - 49$')" class="w-full py-3.5 px-6 rounded-xl font-bold bg-primaryGold hover:bg-amber-400 text-darkBg text-sm transition-all duration-300 text-center shadow-lg shadow-amber-500/10">
+                            احصل على الخصم الفوري
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan 3: Elite / Private VIP (النخبة) -->
+                <div class="bg-darkCard border border-gray-800 hover:border-brandBlue/50 rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 relative">
+                    <div>
+                        <span class="text-brandBlue text-xs font-bold block mb-1">الاستشارات الخاصة والمؤسسات</span>
+                        <h3 class="text-2xl font-black text-white mb-2">باقة النخبة Elite</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-6">مصممة لأصحاب المحافظ الكبيرة الباحثين عن إدارة رأس المال وتوصيات خاصة جداً من مؤسس مجتمعنا مباشرة.</p>
+                        
+                        <!-- Price -->
+                        <div class="mb-6">
+                            <span class="text-4xl font-black text-white font-sans">$100</span>
+                            <span class="text-xs text-brandBlue font-semibold">/ شهرياً</span>
+                        </div>
+
+                        <!-- Features list -->
+                        <ul class="space-y-3 border-t border-gray-800/80 pt-6">
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>كل مميزات باقة VIP التلقائية</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>قناة خاصة لصفقات النخبة بنسبة أمان فائقة</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>جلسات زووم خاصة شهرياً لتقييم محفظتك</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>دعم مباشر فوري على مدار الساعة لخطط الإيداع</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check text-accentGreen"></i>
+                                <span>إدارة وتحليل صفقاتك المعلقة خارج النظام</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="openJoinModal('باقة النخبة Elite - 100$')" class="w-full py-3.5 px-6 rounded-xl font-bold bg-brandBlue hover:bg-blue-500 text-white text-sm transition-all duration-300 text-center">
+                            انضم لصفوة المستثمرين
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Customer Success Stories -->
+    <section class="py-24 bg-[#0a0f1b] border-t border-gray-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-primaryGold text-sm font-bold uppercase tracking-widest block">آراء أعضاء مجتمعنا</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">قصص نجاح واقعية من عائلة NS Community</h2>
+                <p class="text-gray-400">نفخر بثقة آلاف المستثمرين الذين غيروا طريقة فهمهم للأسواق وحققوا الاستقلالية المالية معنا.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-darkCard border border-gray-800 p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://placehold.co/100x100/1e293b/ffffff?text=احمد" alt="أحمد حامد" class="w-12 h-12 rounded-full object-cover border border-primaryGold">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">احمد حامد </h4>
+                            <span class="text-[10px] text-gray-400">متداول بنظام النسخ - مصر</span>
+                        </div>
+                        <div class="mr-auto text-primaryGold text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        "كنت متخوفاً جداً من فكرة النسخ في البداية بسبب تجارب سابقة سيئة، لكن مع NS الأمور مختلفة تماماً. الشفافية هنا لا تصدق، والصفقات مدروسة بعناية بمخاطرة متدنية جداً. حققت قرابة %12 نمو هذا الشهر فقط بدون أي عناء فني!"
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-darkCard border border-gray-850 p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://placehold.co/100x100/1e293b/ffffff?text=زياد" alt="زياد ناصر" class="w-12 h-12 rounded-full object-cover border border-primaryGold">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">زياد ناصر</h4>
+                            <span class="text-[10px] text-gray-400">عضو باقة VIP - مصر</span>
+                        </div>
+                        <div class="mr-auto text-primaryGold text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        "أكاديمية NS كنز حقيقي للمبتدئين. كانت طريقتي المعتادة عشوائية وتعتمد على العاطفة، لكن بعد فهم نظام إدارة رأس المال والالتزام بتوصيات ومستويات الذهب مع فريق الدعم الفني، أغلقت حساباتي بخسائر وبدأت أول شهر رابح في مسيرتي."
+                    </p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-darkCard border border-gray-800 p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://placehold.co/100x100/1e293b/ffffff?text=حبيبة" alt="حبيبة سعيد" class="w-12 h-12 rounded-full object-cover border border-primaryGold">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">حبيبة سعيد</h4>
+                            <span class="text-[10px] text-gray-400">عضو باقة النخبة Elite - مصر</span>
+                        </div>
+                        <div class="mr-auto text-primaryGold text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        "الاشتراك في باقة النخبة كان أفضل استثمار مالي قمت به هذا العام. التوصيات الفردية والمتابعة اليومية من مدير الحساب رفعت من دقتي في التداول وعززت ثقتي بشكل كبير. أوصي بأكاديمية ومجتمع NS بشدة لكل مستثمر طموح."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Register Section -->
+    <section class="py-24 bg-darkBg relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-tr from-darkCard via-[#0d1527] to-darkCard border border-gray-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+                
+                <!-- Glowing effect -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-primaryGold/10 rounded-full blur-3xl"></div>
+
+                <div class="text-center space-y-4 mb-8">
+                    <h2 class="text-3xl font-black text-white">ابدأ الآن وحقق أهدافك المالية</h2>
+                    <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                        سجل بياناتك للتحدث إلى أحد مستشارينا الماليين وتحديد باقتك المناسبة وتفعيل نظام نسخ الصفقات على حسابك مجاناً.
+                    </p>
+                </div>
+
+                <!-- Simple Form linking to coahmedhamed@gmail.com -->
+                <form onsubmit="handleRegistrationSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">الاسم الكامل *</label>
+                            <input type="text" id="form-name" required placeholder="احمد حامد" class="w-full bg-darkBg border border-gray-800 focus:border-primaryGold rounded-xl py-3 px-4 text-sm text-gray-100 placeholder-gray-600 outline-none transition duration-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">رقم الهاتف (مع رمز الدولة) *</label>
+                            <input type="tel" id="form-phone" required placeholder="201XXXXXXXXX+" class="w-full bg-darkBg border border-gray-800 focus:border-primaryGold rounded-xl py-3 px-4 text-sm text-gray-100 placeholder-gray-600 text-left outline-none transition duration-200" dir="ltr">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">البريد الإلكتروني *</label>
+                            <input type="email" id="form-email" required placeholder="name@example.com" class="w-full bg-darkBg border border-gray-800 focus:border-primaryGold rounded-xl py-3 px-4 text-sm text-gray-100 placeholder-gray-600 outline-none transition duration-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-2">الباقة المفضلة</label>
+                            <select id="form-package" class="w-full bg-darkBg border border-gray-800 focus:border-primaryGold rounded-xl py-3 px-4 text-sm text-gray-100 outline-none transition duration-200">
+                                <option value="باقة VIP للمجتمع - 49$">باقة VIP للمجتمع ($49 / شهرياً)</option>
+                                <option value="الباقة الأكاديمية المجانية">الباقة الأكاديمية المجانية</option>
+                                <option value="باقة النخبة Elite - 100$">باقة النخبة Elite ($100 / شهرياً)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-4 rounded-xl font-bold text-darkBg bg-primaryGold hover:bg-amber-400 text-sm transition-all duration-300 transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/10">
+                            ارسل طلبي عبر البريد الإلكتروني الآن
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Secure tag -->
+                <div class="flex items-center justify-center gap-2 mt-6 text-xs text-gray-500">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>بياناتك آمنة ومحمية وفق أعلى معايير الخصوصية والتشفير.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#05070a] border-t border-gray-900 py-12 text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand col -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-primaryGold flex items-center justify-center text-darkBg font-black text-lg">
+                            NS
+                        </div>
+                        <span class="text-lg font-bold text-white">NS <span class="text-primaryGold">COMMUNITY</span></span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        مجتمع التداول الرقمي الاحترافي الرائد في منطقة الشرق الأوسط لتثقيف المستثمرين وتوفير إشارات فنية وخدمات نسخ الصفقات الآمنة.
+                    </p>
+                </div>
+
+                <!-- Links col 1 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">روابط سريعة</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#home" class="hover:text-primaryGold">الصفحة الرئيسية</a></li>
+                        <li><a href="#features" class="hover:text-primaryGold">خدماتنا ومزايانا</a></li>
+                        <li><a href="#chart" class="hover:text-primaryGold">الشارت البياني التفاعلي</a></li>
+                        <li><a href="#calculator" class="hover:text-primaryGold">حاسبة الأرباح</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links col 2 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">قوانين وحماية</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-primaryGold">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-primaryGold">شروط الاستخدام والخدمة</a></li>
+                        <li><a href="#" class="hover:text-primaryGold">إخلاء المسؤولية عن المخاطر</a></li>
+                        <li><a href="#" class="hover:text-primaryGold">اتصل بنا مباشرة</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials and Support -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4 text-xs uppercase tracking-wider">تواصل معنا</h4>
+                    <p class="text-xs text-gray-400 mb-3">انضم لوسائل التواصل الرسمية للبقاء على اطلاع دائم بآخر التحليلات:</p>
+                    <div class="flex items-center gap-3 text-lg mb-4">
+                        <a href="https://t.me/NSCommunity1" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-gray-800/80 hover:bg-primaryGold hover:text-darkBg flex items-center justify-center text-gray-300 transition duration-200">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-gray-800/80 hover:bg-primaryGold hover:text-darkBg flex items-center justify-center text-gray-300 transition duration-200">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-gray-800/80 hover:bg-primaryGold hover:text-darkBg flex items-center justify-center text-gray-300 transition duration-200">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-gray-800/80 hover:bg-primaryGold hover:text-darkBg flex items-center justify-center text-gray-300 transition duration-200">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <!-- Email Contact Support added -->
+                    <div class="pt-2 border-t border-gray-900">
+                        <span class="text-xs text-gray-400 block mb-1">البريد الإلكتروني الرسمي للاستفسارات والدعم:</span>
+                        <a href="mailto:coahmedhamed@gmail.com" class="text-xs text-primaryGold hover:underline font-mono flex items-center gap-1.5 mt-1">
+                            <i class="fa-solid fa-envelope"></i>
+                            coahmedhamed@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Warning Paragraph -->
+            <div class="border-t border-gray-900 pt-8 text-[11px] leading-relaxed text-gray-600 text-justify">
+                <strong>إخلاء مسؤولية وتحذير من مخاطر الاستثمار:</strong> التداول في الأسواق المالية (الفوركس، العقود مقابل الفروقات، الذهب، العملات الرقمية والمؤشرات) ينطوي على مخاطر عالية لخسارة رأس المال وقد لا يكون مناسباً لجميع فئات المستثمرين. الرافعة المالية تزيد من نسبة الفرص والمخاطر الموازية لها على حد سواء. كل محتوى، تحليلات، أفكار، رسوم بيانية تفاعلية وتوصيات مقدمة في منصة ومجتمع NS COMMUNITY هي لأغراض تعليمية وإرشادية وتثقيفية عامة فقط ولا يجب اعتبارها كاستشارة مالية استثمارية مباشرة أو حافزاً للشراء أو البيع بدون دراسة مستقلة مسبقة.
+            </div>
+
+            <div class="border-t border-gray-900/60 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
+                <span>&copy; 2026 مجتمع NS COMMUNITY للتداول. جميع الحقوق محفوظة.</span>
+                <span>تصميم وبرمجة منصة NS الذكية المخصصة للخدمات والاتصال</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Registration / Success Modal -->
+    <div id="status-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-darkBg/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-darkCard border border-gray-800 rounded-3xl p-8 max-w-md w-full text-center space-y-6 relative shadow-2xl">
+            <button onclick="closeStatusModal()" class="absolute top-4 left-4 text-gray-500 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="modal-icon-container" class="w-16 h-16 rounded-full bg-emerald-500/10 flex items-center justify-center text-accentGreen mx-auto text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 id="modal-title" class="text-xl font-black text-white">تم تجهيز طلبك بنجاح!</h3>
+                <p id="modal-desc" class="text-gray-400 text-sm">
+                    يرجى إرسال رسالة البريد الإلكتروني المجهزة الآن في تطبيق البريد الخاص بك لتصل مباشرة لإدارة المجتمع ويتم تفعيل حسابك فوراً.
+                </p>
+            </div>
+            
+            <!-- Quick Copy Email Box for absolute convenience -->
+            <div class="bg-darkBg/90 border border-gray-850 p-3 rounded-xl flex items-center justify-between gap-3 text-right">
+                <div>
+                    <span class="text-[10px] text-gray-500 block">البريد الإلكتروني المباشر:</span>
+                    <span class="text-xs text-white font-mono font-bold">coahmedhamed@gmail.com</span>
+                </div>
+                <button onclick="copyOfficialEmail()" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-primaryGold text-xs font-bold transition duration-200 flex items-center gap-1">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
+            </div>
+
+            <button onclick="closeStatusModal()" class="w-full py-3 px-6 rounded-xl text-sm font-bold text-darkBg bg-primaryGold hover:bg-amber-400 transition-all duration-300">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables and elements
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const statusModal = document.getElementById('status-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalIconContainer = document.getElementById('modal-icon-container');
+
+        // Toggle Mobile Menu
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Ticker System Data and Logic
+        const tickerContainer = document.getElementById('ticker-container');
+        let marketData = [
+            { symbol: 'XAUUSD', name: 'XAU/USD (الذهب)', price: 2042.85, change: 0.42, isCrypto: false },
+            { symbol: 'BTCUSD', name: 'BTC/USD (البيتكوين)', price: 67230.40, change: 1.84, isCrypto: true },
+            { symbol: 'EURUSD', name: 'EUR/USD', price: 1.0845, change: -0.15, isCrypto: false },
+            { symbol: 'GBPUSD', name: 'GBP/USD', price: 1.2672, change: 0.11, isCrypto: false },
+            { symbol: 'US30', name: 'Dow Jones (داو جونز)', price: 39131.50, change: -0.05, isCrypto: false },
+            { symbol: 'ETHUSD', name: 'ETH/USD (إيثيريوم)', price: 3485.20, change: 2.15, isCrypto: true }
+        ];
+
+        function renderTicker() {
+            tickerContainer.innerHTML = '';
+            // Duplicate array items for seamless infinite marquee loop
+            const duplicatedList = [...marketData, ...marketData, ...marketData];
+            
+            duplicatedList.forEach((item) => {
+                const isPositive = item.change >= 0;
+                const changeClass = isPositive ? 'text-accentGreen' : 'text-accentRed';
+                const arrowIcon = isPositive ? 'fa-caret-up' : 'fa-caret-down';
+                const sign = isPositive ? '+' : '';
+                
+                const element = document.createElement('div');
+                element.className = 'inline-flex items-center gap-2 font-mono';
+                element.innerHTML = `
+                    <span class="text-gray-400 font-bold font-sans">${item.name}</span>
+                    <span class="text-white font-black">${item.price.toLocaleString(undefined, { minimumFractionDigits: item.symbol === 'EURUSD' || item.symbol === 'GBPUSD' ? 4 : 2 })}</span>
+                    <span class="${changeClass} flex items-center gap-0.5 font-bold text-[11px]">
+                        <i class="fa-solid ${arrowIcon}"></i>
+                        ${sign}${item.change}%
+                    </span>
+                `;
+                tickerContainer.appendChild(element);
+            });
+        }
+
+        // Simulating Live Market Changes
+        setInterval(() => {
+            marketData.forEach(item => {
+                const multiplier = item.isCrypto ? 15 : (item.symbol === 'XAUUSD' ? 1.5 : (item.symbol === 'US30' ? 10 : 0.0005));
+                const priceChange = (Math.random() - 0.49) * multiplier;
+                item.price += priceChange;
+                
+                // Adjust aggregate percentage change
+                const percentageShift = (priceChange / item.price) * 100;
+                item.change = parseFloat((item.change + percentageShift).toFixed(2));
+                
+                if (item.symbol === selectedAssetSymbol) {
+                    updateCurrentAssetPriceOnChart(item.price);
+                }
+            });
+            renderTicker();
+        }, 1500);
+
+        // --- Custom Interactive Trading Chart System ---
+        const canvas = document.getElementById('trading-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let selectedAssetSymbol = 'BTCUSD';
+        let selectedAssetLabel = 'بيتكوين / دولار';
+        let chartPriceData = [];
+        let showMovingAverage = true;
+
+        // Configuration of the chart drawing bounds
+        function resizeCanvas() {
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            drawChart();
+        }
+
+        // Asset switching logic
+        function changeChartAsset(symbol, label) {
+            selectedAssetSymbol = symbol;
+            selectedAssetLabel = label;
+            
+            // Switch tab UI focus
+            document.querySelectorAll('.asset-tab').forEach(btn => {
+                btn.className = "asset-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition duration-200 bg-gray-850 hover:bg-gray-800 text-gray-300";
+            });
+            const activeTab = document.getElementById(`tab-${symbol}`);
+            if (activeTab) {
+                activeTab.className = "asset-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition duration-200 bg-primaryGold text-darkBg";
+            }
+
+            document.getElementById('chart-info-title').textContent = label;
+            
+            // Re-generate chart historical mock data based on asset
+            generateMockChartData(symbol);
+            drawChart();
+            updateSignalText(symbol);
+        }
+
+        function updateSignalText(symbol) {
+            const signalText = document.getElementById('signal-suggestion-text');
+            if (symbol === 'BTCUSD') {
+                signalText.innerHTML = `<span class="font-bold text-accentGreen">شراء مفضل (BUY)</span> من مناطق الدعم <span class="font-mono">$66,800</span> بانتظار تحقيق مستهدف <span class="font-mono">$68,500</span>.`;
+            } else if (symbol === 'XAUUSD') {
+                signalText.innerHTML = `<span class="font-bold text-accentRed">بيع حذر (SELL)</span> من القمة الفرعية <span class="font-mono">$2,045</span> بهدف تبريد المؤشرات نحو <span class="font-mono">$2,030</span>.`;
+            } else {
+                signalText.innerHTML = `<span class="font-bold text-accentGreen">شراء قوي (STRONG BUY)</span> ارتداد من خط الاتجاه الصاعد مع وقف خسارة صغير جداً أسفل <span class="font-mono">1.0810</span>.`;
+            }
+        }
+
+        // Generating believable candlestick values
+        function generateMockChartData(symbol) {
+            chartPriceData = [];
+            let currentPrice = 0;
+            let volatility = 0;
+
+            if (symbol === 'BTCUSD') {
+                currentPrice = 67230;
+                volatility = 180;
+            } else if (symbol === 'XAUUSD') {
+                currentPrice = 2042;
+                volatility = 4;
+            } else {
+                currentPrice = 1.0845;
+                volatility = 0.0012;
+            }
+
+            // Generate 32 bars back
+            for (let i = 0; i < 35; i++) {
+                const priceMovement = (Math.random() - 0.5) * volatility;
+                const open = currentPrice - priceMovement;
+                const close = currentPrice + (Math.random() - 0.5) * volatility;
+                
+                const high = Math.max(open, close) + Math.random() * (volatility * 0.4);
+                const low = Math.min(open, close) - Math.random() * (volatility * 0.4);
+
+                chartPriceData.unshift({ open, close, high, low });
+                currentPrice = close; // set next
+            }
+        }
+
+        function updateCurrentAssetPriceOnChart(newPrice) {
+            if (chartPriceData.length === 0) return;
+            
+            const lastCandle = chartPriceData[chartPriceData.length - 1];
+            lastCandle.close = newPrice;
+            if (newPrice > lastCandle.high) lastCandle.high = newPrice;
+            if (newPrice < lastCandle.low) lastCandle.low = newPrice;
+
+            document.getElementById('chart-info-price').textContent = (selectedAssetSymbol === 'EURUSD' ? '$' + newPrice.toFixed(4) : '$' + newPrice.toLocaleString(undefined, { minimumFractionDigits: 2 }));
+            document.getElementById('chart-info-high').textContent = (selectedAssetSymbol === 'EURUSD' ? '$' + lastCandle.high.toFixed(4) : '$' + lastCandle.high.toLocaleString(undefined, { minimumFractionDigits: 2 }));
+            document.getElementById('chart-info-low').textContent = (selectedAssetSymbol === 'EURUSD' ? '$' + lastCandle.low.toFixed(4) : '$' + lastCandle.low.toLocaleString(undefined, { minimumFractionDigits: 2 }));
+            
+            drawChart();
+        }
+
+        function toggleMA() {
+            showMovingAverage = document.getElementById('show-ma-check').checked;
+            drawChart();
+        }
+
+        // Draw candlesticks, grid, and moving average onto the canvas
+        function drawChart() {
+            const w = canvas.width / window.devicePixelRatio;
+            const h = canvas.height / window.devicePixelRatio;
+
+            ctx.clearRect(0, 0, w, h);
+
+            if (chartPriceData.length === 0) return;
+
+            // Find min/max boundaries
+            let maxHigh = Math.max(...chartPriceData.map(c => c.high));
+            let minLow = Math.min(...chartPriceData.map(c => c.low));
+            
+            // Add padding to scales
+            const padding = (maxHigh - minLow) * 0.1;
+            maxHigh += padding;
+            minLow -= padding;
+
+            const mapY = (val) => h - ((val - minLow) / (maxHigh - minLow)) * (h - 40) - 20;
+
+            // Draw grid lines
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 0.5;
+            for (let i = 1; i < 6; i++) {
+                const y = (h / 6) * i;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            // Draw candles
+            const barCount = chartPriceData.length;
+            const barSpacing = w / (barCount + 1);
+            
+            for (let i = 0; i < barCount; i++) {
+                const candle = chartPriceData[i];
+                const x = barSpacing * (i + 1);
+
+                const isBullish = candle.close >= candle.open;
+                ctx.strokeStyle = isBullish ? '#10b981' : '#ef4444';
+                ctx.fillStyle = isBullish ? '#10b981' : '#ef4444';
+                ctx.lineWidth = 2;
+
+                // Wick
+                ctx.beginPath();
+                ctx.moveTo(x, mapY(candle.high));
+                ctx.lineTo(x, mapY(candle.low));
+                ctx.stroke();
+
+                // Body
+                const yOpen = mapY(candle.open);
+                const yClose = mapY(candle.close);
+                const rectY = Math.min(yOpen, yClose);
+                const rectH = Math.max(Math.abs(yOpen - yClose), 1.5);
+                const candleWidth = barSpacing * 0.55;
+
+                ctx.fillRect(x - candleWidth / 2, rectY, candleWidth, rectH);
+            }
+
+            // Draw Moving Average (MA-9 line)
+            if (showMovingAverage && barCount >= 9) {
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                
+                for (let i = 8; i < barCount; i++) {
+                    // Average the last 9 closes
+                    let sum = 0;
+                    for (let j = 0; j < 9; j++) {
+                        sum += chartPriceData[i - j].close;
+                    }
+                    const maVal = sum / 9;
+                    const x = barSpacing * (i + 1);
+                    const y = mapY(maVal);
+
+                    if (i === 8) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.stroke();
+            }
+        }
+
+        // Append minor changes back and forth inside canvas regularly
+        setInterval(() => {
+            if (chartPriceData.length > 0) {
+                // Remove oldest and push newly calculated bar on a 7.5 second cycle to keep live flow
+                const oldest = chartPriceData.shift();
+                const latest = chartPriceData[chartPriceData.length - 1];
+                
+                const open = latest.close;
+                const close = open + (Math.random() - 0.5) * (selectedAssetSymbol === 'BTCUSD' ? 100 : 2);
+                const high = Math.max(open, close) + Math.random() * 5;
+                const low = Math.min(open, close) - Math.random() * 5;
+
+                chartPriceData.push({ open, close, high, low });
+                drawChart();
+            }
+        }, 8000);
+
+        // --- Investment Profit Calculator logic ---
+        let currentRiskStrategy = 'medium';
+
+        function setRiskProfile(profile) {
+            currentRiskStrategy = profile;
+            
+            // Adjust UI buttons state
+            document.querySelectorAll('.risk-btn').forEach(btn => {
+                btn.className = "risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-gray-850 border-gray-800 text-gray-300";
+            });
+            
+            const selectedBtn = document.getElementById(`risk-${profile}`);
+            if (profile === 'low') {
+                selectedBtn.className = "risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-emerald-500/10 border-emerald-500/50 text-accentGreen";
+            } else if (profile === 'medium') {
+                selectedBtn.className = "risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-primaryGold/10 border-primaryGold/50 text-primaryGold";
+            } else {
+                selectedBtn.className = "risk-btn py-2.5 rounded-xl text-xs font-bold transition-all duration-200 border bg-rose-500/10 border-rose-500/50 text-accentRed";
+            }
+
+            calculateInvestment();
+        }
+
+        function calculateInvestment() {
+            const capital = parseInt(document.getElementById('input-capital').value);
+            const months = parseInt(document.getElementById('input-months').value);
+
+            document.getElementById('calc-val-capital').textContent = '$' + capital.toLocaleString();
+            document.getElementById('calc-val-months').textContent = months + ' شهر';
+
+            // Determine monthly return rate based on selected strategy
+            let monthlyReturnRate = 0.04; // 4% for safe/low
+            let rateText = "بناءً على عائد شهري آمن ~ %4";
+            
+            if (currentRiskStrategy === 'medium') {
+                monthlyReturnRate = 0.08; // 8% for balanced
+                rateText = "بناءً على عائد شهري متوازن ~ %8";
+            } else if (currentRiskStrategy === 'high') {
+                monthlyReturnRate = 0.15; // 15% for aggressive
+                rateText = "بناءً على عائد شهري مرتفع ~ %15 (مخاطرة)";
+            }
+
+            // Compound Interest Math
+            const finalValue = capital * Math.pow(1 + monthlyReturnRate, months);
+            const netProfit = finalValue - capital;
+            const growthPercentage = ((finalValue - capital) / capital) * 100;
+
+            document.getElementById('calc-res-profit').textContent = '$' + netProfit.toLocaleString(undefined, { maximumFractionDigits: 2 });
+            document.getElementById('calc-res-total').textContent = '$' + finalValue.toLocaleString(undefined, { maximumFractionDigits: 2 });
+            document.getElementById('calc-res-percentage').textContent = '+' + Math.round(growthPercentage) + '% نمو إجمالي';
+            document.getElementById('calc-res-rate').textContent = rateText;
+        }
+
+        // --- Interactive Trading Style Quiz Logic ---
+        const quizData = [
+            {
+                question: "كم مرة تخطط لمراقبة منصة التداول والصفقات يومياً؟",
+                options: [
+                    { text: "أفضل فتح شاشتي ومتابعة الصفقات لحظة بلحظة (مستعد للمضاربة)", score: 'scalping' },
+                    { text: "ليس لدي وقت كافٍ، أريد نسخ الصفقات وتركه يعمل بالخلفية تلقائياً", score: 'copytrade' },
+                    { text: "ساعة واحدة باليوم لتحليل السوق وبناء قرارات استثمارية متوسطة", score: 'swing' }
+                ]
+            },
+            {
+                question: "في حال حدوث انعكاس طفيف ومؤقت للسوق بنسبة 2%، كيف تتصرف عادةً؟",
+                options: [
+                    { text: "أصاب بالقلق فوراً وأفكر في إغلاق الصفقة يدوياً لتفادي خسارة إضافية", score: 'low-risk' },
+                    { text: "أبقى هادئاً لأنني ملتزم بإدارة مخاطر محددة مسبقاً وبأمر وقف خسارة متزن", score: 'medium-risk' },
+                    { text: "أراها فرصة ممتازة لتعزيز صفقتي وشراء الذهب والعملات من أسعار أرخص", score: 'high-risk' }
+                ]
+            },
+            {
+                question: "ما هو هدفك الأساسي والأقرب الذي تسعى لتحقيقه من خلال التداول؟",
+                options: [
+                    { text: "تحقيق دخل شهري مستمر يغطي تكاليفي اليومية بنسبة نمو آمنة", score: 'income' },
+                    { text: "بناء ثروة تراكمية على المدى الطويل كبديل للادخار البنكي التقليدي", score: 'wealth' },
+                    { text: "تحقيق أرباح سريعة جداً حتى وإن كانت المخاطرة مرتفعة بشكل لافت", score: 'speculator' }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let quizAnswers = [];
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-questions').classList.remove('hidden');
+            currentQuestionIndex = 0;
+            quizAnswers = [];
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            document.getElementById('question-text').textContent = currentQuestion.question;
+            
+            // Render Progress info
+            const progressNum = currentQuestionIndex + 1;
+            const progressPercent = Math.round((progressNum / quizData.length) * 100);
+            document.getElementById('quiz-progress-text').textContent = `السؤال ${progressNum} من ${quizData.length}`;
+            document.getElementById('quiz-progress-percent').textContent = `%${progressPercent}`;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-4 rounded-xl border border-gray-800 bg-darkBg/60 text-xs sm:text-sm text-gray-300 hover:border-primaryGold hover:bg-primaryGold/5 transition duration-200 block";
+                btn.textContent = opt.text;
+                btn.onclick = () => selectQuizOption(opt.score);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(score) {
+            quizAnswers.push(score);
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-questions').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            // Formulating custom result text based on selected responses
+            const isCopyTrader = quizAnswers.includes('copytrade');
+            const isScapler = quizAnswers.includes('scalping');
+            const isCautious = quizAnswers.includes('low-risk');
+
+            let title = "المستثمر المتوازن والمنضبط";
+            let desc = "يناسبك نظام تداول يستغل الحركات الفنية للذهب والعملات الأجنبية على المدى المتوسط مع الالتزام بإدارة مخاطر %2 كحد أقصى لكل صفقة. صفقات باقة الـ VIP وقناة التليجرام التفاعلية لـ NS هي الأقرب لتحقيق أهدافك بصورة مثالية ودون أي قلق.";
+
+            if (isCopyTrader) {
+                title = "متداول النسخ الذكي والآلي";
+                desc = "وقتك ضيق وتريد تنمية مدخراتك دون تشتيت تركيزك اليومي. نظام نسخ الصفقات الآلي المجاني المقدم من NS هو الحل المطلق لك. كل ما عليك فعله هو ربط حسابك مرة واحدة وسيقوم خبرائنا بالعمل نيابة عنك بالكامل وبكل هدوء وأمان.";
+            } else if (isScapler && !isCautious) {
+                title = "المضارب اليومي السريع (المخاطر الفذ)";
+                desc = "تتمتع برغبة عالية في الربح السريع ومستعد للجلوس ومتابعة الشارت. باقة VIP والتدريب المباشر على التحليل السلوكي والحجمي بالأكاديمية سيوفر لك مئات الفرص اليومية، لكن انتبه دائماً إلى حجم اللوت والالتزام بوقف الخسارة لتفادي التقلبات العنيفة.";
+            } else if (isCautious) {
+                title = "المتداول الآمن والمحافظ للغاية";
+                desc = "حماية رأس مالك هي شاغلك الأول. ننصحك بالبدء أولاً في أكاديميتنا المجانية والتركيز على إدارة المخاطر الصارمة وفتح صفقات محددة بأهداف نموذجية لا تتعدى مخاطرة %0.5 للحساب، لتصل لنمو بطيء ولكنه مستمر وثابت.";
+            }
+
+            document.getElementById('result-style-title').textContent = title;
+            document.getElementById('result-style-desc').textContent = desc;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+        }
+
+        // --- Global Lead Registration Modal & Form Handlers ---
+        function openJoinModal(packageName) {
+            document.getElementById('form-package').value = packageName;
+            // Scroll user smoothly to form
+            const element = document.getElementById('calculator').nextElementSibling; // Get contact section roughly
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Copy Email helper function strictly adhering to standard clipboard API and iframe compatibility
+        function copyOfficialEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'coahmedhamed@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            // Temporary feedback on icon or button state
+            const notify = document.createElement('div');
+            notify.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-accentGreen text-darkBg text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50 animate-bounce";
+            notify.textContent = "تم نسخ البريد الإلكتروني بنجاح!";
+            document.body.appendChild(notify);
+            setTimeout(() => notify.remove(), 2500);
+        }
+
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const email = document.getElementById('form-email').value;
+            const packageSelected = document.getElementById('form-package').value;
+
+            // Prepare mailto link properties directly pointing to coahmedhamed@gmail.com
+            const emailTo = "coahmedhamed@gmail.com";
+            const subject = encodeURIComponent(`طلب انضمام جديد لـ NS COMMUNITY - ${name}`);
+            const body = encodeURIComponent(
+                `مرحباً فريق NS COMMUNITY،\n\n` +
+                `أود تسجيل رغبتي في الانضمام إلى المجتمع بالبيانات التالية:\n\n` +
+                `- الاسم الكامل: ${name}\n` +
+                `- رقم الهاتف: ${phone}\n` +
+                `- البريد الإلكتروني: ${email}\n` +
+                `- الباقة المفضلة: ${packageSelected}\n\n` +
+                `يرجى التواصل معي لتأكيد الاشتراك وتفعيل حسابي في أسرع وقت ممكن.\n\n` +
+                `شكراً لكم.`
+            );
+            
+            // Redirect to trigger client's local email app
+            window.location.href = `mailto:${emailTo}?subject=${subject}&body=${body}`;
+
+            // Adjust modal icons and content to guide user
+            modalIconContainer.className = "w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center text-brandBlue mx-auto text-3xl animate-bounce";
+            modalIconContainer.innerHTML = `<i class="fa-solid fa-envelope-open-text"></i>`;
+            
+            modalTitle.textContent = "جاري فتح تطبيق البريد الخاص بك...";
+            modalDesc.innerHTML = `مرحباً بك يا <strong>${name}</strong>.<br>لقد قمنا بتجهيز رسالة طلب الاشتراك الخاصة بك للباقة <strong>[${packageSelected}]</strong>.<br><br>يرجى إرسال الرسالة الجاهزة في نافذة البريد التي فُتحت الآن لإيصال طلبك مباشرة إلى إدارة <strong>coahmedhamed@gmail.com</strong> ليتم تفعيل حسابك فوراً.`;
+            
+            statusModal.classList.remove('hidden');
+
+            // Reset form fields
+            document.getElementById('form-name').value = '';
+            document.getElementById('form-phone').value = '';
+            document.getElementById('form-email').value = '';
+        }
+
+        function closeStatusModal() {
+            statusModal.classList.add('hidden');
+        }
+
+        // --- Decorative Canvas Particle Network Background for Hero Section ---
+        const particleCanvas = document.getElementById('hero-particles');
+        const pCtx = particleCanvas.getContext('2d');
+        let particlesArray = [];
+
+        function initParticles() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+            
+            particlesArray = [];
+            const numberOfParticles = Math.min(Math.round(window.innerWidth * 0.04), 80);
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push({
+                    x: Math.random() * particleCanvas.width,
+                    y: Math.random() * particleCanvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.6,
+                    speedY: (Math.random() - 0.5) * 0.6,
+                    color: Math.random() > 0.85 ? '#f59e0b' : '#3b82f6'
+                });
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            
+            particlesArray.forEach((p, idx) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                // Bounce off edges
+                if (p.x < 0 || p.x > particleCanvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > particleCanvas.height) p.speedY *= -1;
+
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                pCtx.fillStyle = p.color;
+                pCtx.fill();
+
+                // Draw connecting lines with opacity
+                for (let j = idx + 1; j < particlesArray.length; j++) {
+                    const p2 = particlesArray[j];
+                    const distance = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (distance < 110) {
+                        pCtx.strokeStyle = `rgba(59, 130, 246, ${1 - distance / 110})`;
+                        pCtx.lineWidth = 0.5;
+                        pCtx.beginPath();
+                        pCtx.moveTo(p.x, p.y);
+                        pCtx.lineTo(p2.x, p2.y);
+                        pCtx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // --- Window Initialization events ---
+        window.onload = function() {
+            // Initiate core systems on window load
+            renderTicker();
+            generateMockChartData('BTCUSD');
+            updateSignalText('BTCUSD');
+            resizeCanvas();
+            calculateInvestment();
+            initParticles();
+            animateParticles();
+        }
+
+        // Responsive resize listeners
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+    </script>
+</body>
+</html>
